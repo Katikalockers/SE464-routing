@@ -17,7 +17,7 @@ class SecondPage extends StatelessWidget {
     } else {
       message = 'No data';
     }
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text("Second Page"),
@@ -29,8 +29,9 @@ class SecondPage extends StatelessWidget {
             Text("This is Second Page"),
             Text("The submitted data $message"),
             NavButton(label: "Go to Main Page", routeName: '/'),
-            NavButton(label: "Go to Second Page", routeName: '/page2'),
-            NavButton(label: "Go to Third Page", routeName: '/page3'),
+            NavButton(label: "Go to Second Page", routeName: '/page2', arguments: "Hello World"),
+            NavButton(label: "Go to Third Page", routeName: '/page3', arguments: {'name': 'Katika', 'age': 21},
+            ),
           ],
         ),
       ),
