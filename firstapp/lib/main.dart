@@ -1,0 +1,65 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:firstapp/nav_button.dart';
+import 'package:firstapp/secondpage.dart';
+import 'package:firstapp/thirdpage.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Routing Demo',
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const MyHomePage(title: 'Routing Demo Home Page'),
+        '/page2':(context) => SecondPage(),
+        '/page3':(context) => ThirdPage()
+      },
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+  final String title;
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
+      ),
+      body: Center(
+        child: Column(children: [
+            Text('This is main Page'),
+            NavButton(label: "Go to Main Page", routeName: '/'),
+            NavButton(label: "Go to Second Page", routeName: '/page2'),
+            NavButton(label: "Go to Third Page", routeName: '/page3')
+        ],),
+      ),
+    );
+  }
+
+  // Widget btntoSecondPage(BuildContext context) 
+  // => TextButton(onPressed: () => Navigator.pushNamed
+  // (context, '/page2'), child: Text("Go to Second Page"));
+
+  // Widget btntoThirdPage(BuildContext context)
+  // => TextButton(onPressed: () => Navigator.pushNamed(context, '/page3'), child: Text("Go to Third Page"));
+}
