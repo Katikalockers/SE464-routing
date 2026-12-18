@@ -7,14 +7,33 @@ class SecondPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // final message =
+    //     ModalRoute.of(context)?.settings.arguments as String? ?? 'No data';
+    String message;
+    final route = ModalRoute.of(context);
+
+    if (route != null && route.settings.arguments != null) {
+      message = route.settings.arguments as String;
+    } else {
+      message = 'No data';
+    }
+    
     return Scaffold(
-      appBar: AppBar(title: Text("Second Page"),
-      backgroundColor: Theme.of(context).colorScheme.inversePrimary,),
-      body: Column(children: [
-        Text("This is Second Page"),
-        NavButton(label: "Go to Main Page", routeName: '/'),
-        NavButton(label: "Go to Third Page", routeName: '/page3'),
-      ],)
+      appBar: AppBar(
+        title: Text("Second Page"),
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      ),
+      body: Center(
+        child: Column(
+          children: [
+            Text("This is Second Page"),
+            Text("The submitted data $message"),
+            NavButton(label: "Go to Main Page", routeName: '/'),
+            NavButton(label: "Go to Second Page", routeName: '/page2'),
+            NavButton(label: "Go to Third Page", routeName: '/page3'),
+          ],
+        ),
+      ),
     );
   }
 }
